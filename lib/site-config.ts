@@ -5,6 +5,7 @@ export const siteConfig = {
   email: process.env.NEXT_PUBLIC_CLIENT_EMAIL || "moni22rick@gmail.com",
   address: process.env.NEXT_PUBLIC_CLIENT_ADDRESS || "Budge Budge, Kolkata, West Bengal, India",
   logo: process.env.NEXT_PUBLIC_CLIENT_LOGO || "/monotosh_logo_1.1.png",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://monotosh.vercel.app",
 };
 
 export function formatWhatsAppNumber(phone?: string): string {

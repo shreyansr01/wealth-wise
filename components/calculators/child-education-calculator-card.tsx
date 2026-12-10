@@ -5,22 +5,15 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { FormattedInput } from "@/components/ui/formatted-input";
 import { Button } from "@/components/ui/button";
-import { formatLargeNumber } from "@/lib/format-large-number";
-import { calculateEducationPlan } from "@/lib/calculators";
+import { formatLargeNumber } from "@/lib/number-formatting";
+import { calculateEducationPlan, calculateEducationSipSwp, type EducationSipSwpResult } from "@/lib/calculators";
+import { getWhatsAppUrl } from "@/lib/site-config";
 import { CheckCircle, Calendar, CircleDollarSign, Info, MessageCircle, Clock } from "lucide-react";
 
 interface SipCalculationResults {
   projectedCost: number;
   monthlyInvestment: number;
   yearsUntilEducation: number;
-}
-
-interface SipSwpCalculationResults {
-  yearlyAmount: number;
-  careerFund: number;
-  startYear: number;
-  educationYears: number;
-  finalYear: number;
 }
 
 export function ChildEducationCalculatorCard({ calculatorType }: { calculatorType: string }) {
@@ -89,7 +82,7 @@ export function ChildEducationCalculatorCard({ calculatorType }: { calculatorTyp
     }
 
     return errs;
-  }, [calculatorType, childName, childAge, educationStartAge, presentCost, inflationRate, amountSaved, expectedReturn, monthlySavings, showResults]);
+  }, [calculatorType, childAge, educationStartAge, presentCost, inflationRate, amountSaved, expectedReturn, monthlySavings]);
 
   const sipCalculationResults = useMemo<SipCalculationResults | null>(() => {
     if (calculatorType !== "sip") return null;
@@ -112,7 +105,7 @@ export function ChildEducationCalculatorCard({ calculatorType }: { calculatorTyp
     };
   }, [calculatorType, childAge, educationStartAge, presentCost, inflationRate, amountSaved, expectedReturn, errors]);
 
-  const sipSwpCalculationResults = useMemo<SipSwpCalculationResults | null>(() => {
+  const sipSwpCalculationResults = useMemo<EducationSipSwpResult | null>(() => {
     if (calculatorType !== "sip-swp") return null;
     if (Object.keys(errors).length > 0) return null;
     if (!monthlySavings) return null;
@@ -120,23 +113,7 @@ export function ChildEducationCalculatorCard({ calculatorType }: { calculatorTyp
     const savings = parseFloat(monthlySavings);
     const duration = parseInt(paymentDuration);
 
-    if (duration === 10) {
-      return {
-        yearlyAmount: Math.round(savings * 1.5),
-        careerFund: Math.round(savings * 25),
-        startYear: 18,
-        educationYears: 4,
-        finalYear: 22,
-      };
-    } else {
-      return {
-        yearlyAmount: Math.round(savings * 2),
-        careerFund: Math.round(savings * 35),
-        startYear: 18,
-        educationYears: 4,
-        finalYear: 22,
-      };
-    }
+    return calculateEducationSipSwp(savings, duration);
   }, [calculatorType, monthlySavings, paymentDuration, errors]);
 
   const handleCalculate = () => {
@@ -152,8 +129,7 @@ export function ChildEducationCalculatorCard({ calculatorType }: { calculatorTyp
 Estimated Cost in ${yearsUntilEducation} years: ${formatLargeNumber(projectedCost)}
 Required Monthly SIP: ${formatLargeNumber(monthlyInvestment)}`;
 
-    const encodedText = encodeURIComponent(shareText);
-    window.open(`https://wa.me/?text=${encodedText}`, '_blank');
+    window.open(getWhatsAppUrl(shareText), "_blank", "noopener,noreferrer");
   };
 
   const handleShareSipSwp = () => {
@@ -165,8 +141,7 @@ Required Monthly SIP: ${formatLargeNumber(monthlyInvestment)}`;
 Yearly Support: ${formatLargeNumber(yearlyAmount)}/year (for ${educationYears} years)
 End Career Fund: ${formatLargeNumber(careerFund)}`;
 
-    const encodedText = encodeURIComponent(shareTextContent);
-    window.open(`https://wa.me/?text=${encodedText}`, '_blank');
+    window.open(getWhatsAppUrl(shareTextContent), "_blank", "noopener,noreferrer");
   };
 
   const renderSipResults = () => {
@@ -241,7 +216,7 @@ End Career Fund: ${formatLargeNumber(careerFund)}`;
 
         <div className="p-3 bg-stone-50/70 rounded-xl border border-stone-200/50 flex items-center gap-2.5 text-[11px] text-stone-500">
           <Info className="h-4 w-4 text-stone-400 flex-shrink-0" />
-          <span>Based on regular monthly investments followed by annual withdrawals for college fees.</span>
+          <span>Assumes 12% p.a. return during the SIP phase and 8% p.a. during 4 years of annual college fee withdrawals.</span>
         </div>
       </div>
     );

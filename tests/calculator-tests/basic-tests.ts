@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 
 import {
   calculateEducationPlan,
+  calculateEducationSipSwp,
   calculateLumpsum,
   calculateMarriagePlan,
   calculateRetirementPlan,
@@ -73,6 +74,16 @@ export function runBasicTests(): void {
     finalBalance: 0,
     wealthGained: 0,
     futureValue: 0,
+  });
+
+  const eduSipSwpResult = calculateEducationSipSwp(5000, 10);
+  assert.deepEqual(eduSipSwpResult, {
+    accumulatedCorpus: 1120179,
+    yearlyAmount: 156577,
+    careerFund: 761996,
+    startYear: 18,
+    educationYears: 4,
+    finalYear: 22,
   });
 }
 

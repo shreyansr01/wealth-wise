@@ -3,31 +3,10 @@ import type { Config } from "tailwindcss";
 const config = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
-	],
-  prefix: "",
-  safelist: [
-    "from-emerald-600",
-    "to-green-600",
-    "from-blue-600",
-    "to-purple-600",
-    "from-orange-500",
-    "to-yellow-500",
-    "from-purple-500",
-    "to-violet-500",
-    "bg-teal-50/50",
-    "bg-emerald-50/50",
-    "bg-blue-50/50",
-    "bg-purple-50/50",
-    "bg-blue-500",
-    "border-blue-600",
-    "border-blue-200",
-    "bg-blue-50",
-    "text-blue-700",
   ],
+  prefix: "",
   theme: {
     container: {
       center: true,

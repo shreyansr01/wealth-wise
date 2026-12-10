@@ -5,8 +5,9 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { FormattedInput } from "@/components/ui/formatted-input";
 import { Button } from "@/components/ui/button";
-import { formatLargeNumber } from "@/lib/format-large-number";
+import { formatLargeNumber } from "@/lib/number-formatting";
 import { calculateRetirementPlan, RetirementPlanResult } from "@/lib/calculators";
+import { getWhatsAppUrl } from "@/lib/site-config";
 import { Umbrella, MessageCircle, CheckCircle } from "lucide-react";
 
 export default function RetirementPlanner() {
@@ -62,7 +63,7 @@ export default function RetirementPlanner() {
     }
 
     return errs;
-  }, [name, currentAge, retirementAge, lifeExpectancy, monthlyExpenses, inflationRate, expectedReturn, showResults]);
+  }, [currentAge, retirementAge, lifeExpectancy, monthlyExpenses, inflationRate, expectedReturn]);
 
   const calculationResults = useMemo<RetirementPlanResult | null>(() => {
     if (Object.keys(errors).length > 0) return null;
@@ -126,8 +127,7 @@ Required Monthly SIP: ${formatLargeNumber(monthlySavingsRequired)}
 Time to Retirement: ${yearsUntilRetirement} years
 Projected Monthly Expense at Retirement: ${formatLargeNumber(futureMonthlyExpenses)}/month`;
 
-    const encodedText = encodeURIComponent(shareText);
-    window.open(`https://wa.me/?text=${encodedText}`, '_blank');
+    window.open(getWhatsAppUrl(shareText), "_blank", "noopener,noreferrer");
   };
 
   return (

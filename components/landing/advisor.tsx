@@ -55,7 +55,7 @@ export function AdvisorSection({ advisor }: { advisor: AdvisorInfo }) {
             </div>
 
             {/* Symmetrical Contact Channels (Clean, quiet, single-line on desktop, full-width on mobile) */}
-            <div className="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center justify-center md:justify-start gap-1.5 sm:gap-2 mt-3.5 sm:mt-4 w-full">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center md:justify-start gap-1.5 sm:gap-2 mt-3.5 sm:mt-4 w-full">
               <a 
                 href={whatsAppUrl}
                 target="_blank"
@@ -81,7 +81,7 @@ export function AdvisorSection({ advisor }: { advisor: AdvisorInfo }) {
                 className="group inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-stone-50/80 hover:bg-emerald-50/90 hover:border-emerald-300 hover:shadow-xs active:bg-emerald-100/70 active:scale-[0.99] text-stone-700 hover:text-emerald-950 border border-stone-200/60 transition-all duration-200 text-[11px] sm:text-xs font-medium w-full sm:w-auto shrink-0 whitespace-nowrap"
               >
                 <MapPin className="w-3.5 h-3.5 text-stone-500 group-hover:text-emerald-700 transition-colors shrink-0" />
-                <span>Budge Budge, Kolkata</span>
+                <span>{advisor.address}</span>
               </a>
             </div>
           </div>

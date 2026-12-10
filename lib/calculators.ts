@@ -23,6 +23,15 @@ export interface EducationPlanResult {
   shortfall: number;
 }
 
+export interface EducationSipSwpResult {
+  accumulatedCorpus: number;
+  yearlyAmount: number;
+  careerFund: number;
+  startYear: number;
+  educationYears: number;
+  finalYear: number;
+}
+
 /**
  * Calculate Future Value for SIP (Systematic Investment Plan)
  * Formula: FV = P * ({[1 + i]^n - 1} / i) * (1 + i)  <-- for payment at beginning of period
@@ -303,5 +312,59 @@ export function calculateMarriagePlan(
     sipInvestment: Math.round(sipInvestment),
     lumpSumInvestment: Math.round(lumpSumInvestment),
     yearsUntilMarriage
+  };
+}
+
+/**
+ * Calculate Child Education SIP + SWP Plan
+ * Accumulates monthly SIP over `paymentDurationYears` (e.g., 10 or 15 yrs),
+ * allocates 50% of the corpus for 4 annual college fee payouts (ages 18–21)
+ * and lets the remaining 50% compound to age 22 as a Career Fund.
+ */
+export function calculateEducationSipSwp(
+  monthlySavings: number,
+  paymentDurationYears: number,
+  accumulationReturnRate = 12,
+  withdrawalReturnRate = 8,
+  educationYears = 4,
+  startYear = 18
+): EducationSipSwpResult {
+  if (monthlySavings <= 0 || paymentDurationYears <= 0) {
+    return {
+      accumulatedCorpus: 0,
+      yearlyAmount: 0,
+      careerFund: 0,
+      startYear,
+      educationYears,
+      finalYear: startYear + educationYears,
+    };
+  }
+
+  const accumulatedCorpus = calculateSIP(
+    monthlySavings,
+    accumulationReturnRate,
+    paymentDurationYears
+  ).futureValue;
+
+  const r = withdrawalReturnRate / 100;
+  const educationPool = accumulatedCorpus * 0.5;
+  const careerPool = accumulatedCorpus - educationPool;
+
+  // Present-value factor for `educationYears` annual payouts at the start of each year
+  let pvFactor = 0;
+  for (let i = 0; i < educationYears; i++) {
+    pvFactor += 1 / Math.pow(1 + r, i);
+  }
+
+  const yearlyAmount = educationPool / pvFactor;
+  const careerFund = careerPool * Math.pow(1 + r, educationYears);
+
+  return {
+    accumulatedCorpus: Math.round(accumulatedCorpus),
+    yearlyAmount: Math.round(yearlyAmount),
+    careerFund: Math.round(careerFund),
+    startYear,
+    educationYears,
+    finalYear: startYear + educationYears,
   };
 }

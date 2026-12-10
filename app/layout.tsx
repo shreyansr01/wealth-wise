@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display, Noto_Sans_Bengali } from "next/font/google";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: '--font-plus-jakarta-sans' });
@@ -11,16 +12,18 @@ const notoSansBengali = Noto_Sans_Bengali({
   display: 'swap'
 });
 
+const defaultTitle = `WealthWise — Financial Advisory | ${siteConfig.name}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wealth-wise.vercel.app"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "WealthWise — Financial Advisory | Monotosh Sardar",
+    default: defaultTitle,
     template: "%s | WealthWise",
   },
   description: "Clear financial planning, insurance advisory, mutual fund investments, and document services with 19+ years of experience in Kolkata & West Bengal.",
   keywords: [
     "Financial Advisor Kolkata",
-    "Monotosh Sardar",
+    siteConfig.name,
     "WealthWise",
     "Mutual Funds SIP",
     "Health Insurance Kolkata",
@@ -28,14 +31,14 @@ export const metadata: Metadata = {
     "ITR Filing Kolkata",
     "Financial Planner West Bengal",
   ],
-  authors: [{ name: "Monotosh Sardar" }],
-  creator: "Monotosh Sardar",
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://wealth-wise.vercel.app",
+    url: siteConfig.url,
     siteName: "WealthWise Financial Advisory",
-    title: "WealthWise — Financial Advisory | Monotosh Sardar",
+    title: defaultTitle,
     description: "Clear financial planning, insurance advisory, mutual fund investments, and document services with 19+ years of experience in Kolkata.",
     images: [
       {
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "WealthWise — Financial Advisory | Monotosh Sardar",
+    title: defaultTitle,
     description: "Clear financial planning, insurance advisory, and mutual fund investments with 19+ years of experience in Kolkata.",
     images: ["/android-chrome-512x512.png"],
   },

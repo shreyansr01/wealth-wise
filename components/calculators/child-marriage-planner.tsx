@@ -5,8 +5,9 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { FormattedInput } from "@/components/ui/formatted-input";
 import { Button } from "@/components/ui/button";
-import { formatLargeNumber } from "@/lib/format-large-number";
+import { formatLargeNumber } from "@/lib/number-formatting";
 import { calculateMarriagePlan, MarriagePlanResult } from "@/lib/calculators";
+import { getWhatsAppUrl } from "@/lib/site-config";
 import { CheckCircle, Heart, MessageCircle } from "lucide-react";
 
 export default function ChildMarriageCalculator() {
@@ -61,17 +62,17 @@ export default function ChildMarriageCalculator() {
     }
 
     return errs;
-  }, [childName, currentAge, marriageAge, estimatedExpenditure, inflationRate, amountSaved, expectedReturn, showResults]);
+  }, [currentAge, marriageAge, estimatedExpenditure, inflationRate, amountSaved, expectedReturn]);
 
   const calculationResults = useMemo<MarriagePlanResult | null>(() => {
     if (Object.keys(errors).length > 0) return null;
-    if (!currentAge || !marriageAge || !estimatedExpenditure || !inflationRate || !amountSaved || !expectedReturn) return null;
+    if (!currentAge || !marriageAge || !estimatedExpenditure || !inflationRate || !expectedReturn) return null;
 
     const age = parseInt(currentAge);
     const marAge = parseInt(marriageAge);
     const cost = parseFloat(estimatedExpenditure);
     const inf = parseFloat(inflationRate);
-    const saved = parseFloat(amountSaved);
+    const saved = amountSaved ? parseFloat(amountSaved) : 0;
     const ret = parseFloat(expectedReturn);
 
     return calculateMarriagePlan(age, marAge, cost, inf, saved, ret);
@@ -138,8 +139,7 @@ Estimated Cost in ${yearsUntilMarriage} years: ${formatLargeNumber(futureCostOfM
 Required Monthly SIP: ${formatLargeNumber(sipInvestment)}
 One-time Investment Alternative: ${formatLargeNumber(lumpSumInvestment)}`;
 
-    const encodedText = encodeURIComponent(shareText);
-    window.open(`https://wa.me/?text=${encodedText}`, '_blank');
+    window.open(getWhatsAppUrl(shareText), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -251,7 +251,7 @@ One-time Investment Alternative: ${formatLargeNumber(lumpSumInvestment)}`;
           <Button
             onClick={handleCalculate}
             className="w-full py-2.5 h-10 sm:h-11 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white rounded-full font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-2xs hover:shadow-xs"
-            disabled={!currentAge || !marriageAge || !estimatedExpenditure || !inflationRate || !amountSaved || !expectedReturn || Object.keys(errors).length > 0}
+            disabled={!currentAge || !marriageAge || !estimatedExpenditure || !inflationRate || !expectedReturn || Object.keys(errors).length > 0}
           >
             Calculate Marriage Goal
           </Button>

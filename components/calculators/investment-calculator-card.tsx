@@ -1,80 +1,51 @@
+"use client";
+
 import { useState, useMemo, useEffect } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { FormattedInput } from "@/components/ui/formatted-input";
 import { Slider } from "@/components/ui/slider";
-import { formatLargeNumber } from "@/lib/format-large-number";
+import { formatLargeNumber } from "@/lib/number-formatting";
 import { calculateSIP, calculateLumpsum, calculateSWP, CalculationResult, SWPResult } from "@/lib/calculators";
 import { RotateCcw, CircleDollarSign, CreditCard } from "lucide-react";
 
-// Piecewise-linear mappings for sliders
-const sipValToPos = (val: number): number => {
-  if (val <= 500) return 0;
-  if (val >= 1000000) return 100;
-  if (val <= 50000) return ((val - 500) / 49500) * 50;
-  return 50 + ((val - 50000) / 950000) * 50;
-};
-const sipPosToVal = (pos: number): number => {
-  if (pos <= 0) return 500;
-  if (pos >= 100) return 1000000;
-  if (pos <= 50) {
-    const val = 500 + (pos / 50) * 49500;
-    return Math.round(val / 500) * 500;
-  }
-  const val = 50000 + ((pos - 50) / 50) * 950000;
-  return Math.round(val / 5000) * 5000;
-};
+function createPiecewiseSliderMapper(
+  min: number,
+  mid: number,
+  max: number,
+  lowStep: number,
+  highStep: number
+) {
+  const toPos = (val: number): number => {
+    if (val <= min) return 0;
+    if (val >= max) return 100;
+    if (val <= mid) return ((val - min) / (mid - min)) * 50;
+    return 50 + ((val - mid) / (max - mid)) * 50;
+  };
+  const toVal = (pos: number): number => {
+    if (pos <= 0) return min;
+    if (pos >= 100) return max;
+    if (pos <= 50) {
+      return Math.round((min + (pos / 50) * (mid - min)) / lowStep) * lowStep;
+    }
+    return Math.round((mid + ((pos - 50) / 50) * (max - mid)) / highStep) * highStep;
+  };
+  return { toPos, toVal };
+}
 
-const lumpValToPos = (val: number): number => {
-  if (val <= 1000) return 0;
-  if (val >= 10000000) return 100;
-  if (val <= 1000000) return ((val - 1000) / 999000) * 50;
-  return 50 + ((val - 1000000) / 9000000) * 50;
-};
-const lumpPosToVal = (pos: number): number => {
-  if (pos <= 0) return 1000;
-  if (pos >= 100) return 10000000;
-  if (pos <= 50) {
-    const val = 1000 + (pos / 50) * 999000;
-    return Math.round(val / 1000) * 1000;
-  }
-  const val = 1000000 + ((pos - 50) / 50) * 9000000;
-  return Math.round(val / 50000) * 50000;
-};
+const sipSlider = createPiecewiseSliderMapper(500, 50000, 1000000, 500, 5000);
+const lumpSlider = createPiecewiseSliderMapper(1000, 1000000, 10000000, 1000, 50000);
+const swpInvSlider = createPiecewiseSliderMapper(10000, 1000000, 10000000, 10000, 50000);
+const swpWdSlider = createPiecewiseSliderMapper(500, 25000, 250000, 500, 2500);
 
-const swpInvValToPos = (val: number): number => {
-  if (val <= 10000) return 0;
-  if (val >= 10000000) return 100;
-  if (val <= 1000000) return ((val - 10000) / 990000) * 50;
-  return 50 + ((val - 1000000) / 9000000) * 50;
-};
-const swpInvPosToVal = (pos: number): number => {
-  if (pos <= 0) return 10000;
-  if (pos >= 100) return 10000000;
-  if (pos <= 50) {
-    const val = 10000 + (pos / 50) * 990000;
-    return Math.round(val / 10000) * 10000;
-  }
-  const val = 1000000 + ((pos - 50) / 50) * 9000000;
-  return Math.round(val / 50000) * 50000;
-};
-
-const swpWdValToPos = (val: number): number => {
-  if (val <= 500) return 0;
-  if (val >= 250000) return 100;
-  if (val <= 25000) return ((val - 500) / 24500) * 50;
-  return 50 + ((val - 25000) / 225000) * 50;
-};
-const swpWdPosToVal = (pos: number): number => {
-  if (pos <= 0) return 500;
-  if (pos >= 100) return 250000;
-  if (pos <= 50) {
-    const val = 500 + (pos / 50) * 24500;
-    return Math.round(val / 500) * 500;
-  }
-  const val = 25000 + ((pos - 50) / 50) * 225000;
-  return Math.round(val / 2500) * 2500;
-};
+const sipValToPos = sipSlider.toPos;
+const sipPosToVal = sipSlider.toVal;
+const lumpValToPos = lumpSlider.toPos;
+const lumpPosToVal = lumpSlider.toVal;
+const swpInvValToPos = swpInvSlider.toPos;
+const swpInvPosToVal = swpInvSlider.toVal;
+const swpWdValToPos = swpWdSlider.toPos;
+const swpWdPosToVal = swpWdSlider.toVal;
 
 export function InvestmentCalculatorCard({ investmentType }: { investmentType: string }) {
   const [isMounted, setIsMounted] = useState(false);

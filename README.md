@@ -1,63 +1,51 @@
 # WealthWise
 
-> A modern financial advisory and services platform based in Kolkata. Features goal-based investment calculators, insurance and mutual fund guides, a bilingual Bengali FAQ, and direct WhatsApp inquiries.
+> Financial advisory and services platform based in Kolkata — featuring goal-based calculators, insurance and mutual fund guides, a bilingual English/Bengali FAQ, and direct WhatsApp inquiries.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-monotosh.vercel.app-emerald?style=flat-square)](https://monotosh.vercel.app/)
 
----
-
-![WealthWise Platform Preview](public/readme_home_page.png)
-
----
+![WealthWise Platform Preview](docs/readme_home_page.png)
 
 ## Features
 
-- **Financial Calculators**: Goal-based planning for SIP, Lump Sum, SWP, Retirement, Child Education, and Marriage.
-- **Service Directories**: Clear guides for mutual funds, health/life insurance, and government document services.
-- **Bilingual FAQ**: Clear answers on investment safety, returns, and taxes in both English and natural Bengali.
-- **WhatsApp Inquiries**: Pre-filled consultation requests and calculator projections sent straight to the advisor.
-- **Customizable Advisor Profile**: Update advisor contact details, address, and metadata easily via environment variables.
+- **Calculators**: SIP, Lump Sum, SWP, Retirement, Child Education (`SIP` & `SIP + SWP`), and Marriage planners.
+- **Service Guides**: Mutual funds, health/life/motor insurance, and government document & tax services.
+- **Bilingual FAQ**: Investment safety, returns, and tax rules in English and Bengali.
+- **WhatsApp Integration**: Pre-filled consultation messages and calculator projections sent directly to the advisor.
+- **Configurable Profile**: Customize advisor name, contact details, logo, and site URL via `.env` (with built-in fallbacks).
 
----
+## Tech Stack & Structure
 
-## Tech Stack
+**Stack:** Next.js 15 (App Router) · React 18 · TypeScript · Tailwind CSS · Radix UI · Lucide Icons · Vercel
 
-- **Framework**: Next.js 15 (App Router), React 18, TypeScript
-- **Styling**: Tailwind CSS, Radix UI, Lucide Icons
-- **Deployment**: Vercel
+```text
+app/(landing)/         Page routes (/, /insurance, /invest, /documents, /calculators)
+components/landing/    Page sections & views
+components/calculators/ Goal & return calculator widgets
+components/ui/         Shared UI primitives (ServiceCard, inputs, tabs, accordion)
+lib/data/              Static service, policy & bilingual FAQ content
+lib/                   Financial formulas, Indian ₹ formatting & site config
+tests/                 Financial calculation & formatting test suites
+```
 
----
-
-## Getting Started
-
-### 1. Setup
+## Quick Start
 
 ```bash
 git clone https://github.com/shreyansr01/wealth-wise.git
 cd wealth-wise
 npm install
-cp .env.example .env
+cp .env.example .env   # Optional: customize advisor details
+npm run dev            # http://localhost:3000
 ```
 
-### 2. Run Locally
+### Verification
 
 ```bash
-npm run dev
+npx tsc --noEmit       # Type check
+npm run lint           # ESLint check
+npm test               # Calculator & formatting test suites
+npm run build          # Production build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## Tests
-
-Run the financial formula verification suite:
-
-```bash
-npm test
-```
-
----
 
 ## Author
 
