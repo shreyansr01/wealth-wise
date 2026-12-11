@@ -2,7 +2,7 @@
 
 > Financial advisory and services platform based in Kolkata — featuring goal-based calculators, insurance and mutual fund guides, a bilingual English/Bengali FAQ, and direct WhatsApp inquiries.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-monotosh.vercel.app-emerald?style=flat-square)](https://monotosh.vercel.app/)
+[![Live](https://img.shields.io/badge/Live-monotosh.vercel.app-emerald?style=flat-square)](https://monotosh.vercel.app/)
 
 ![WealthWise Platform Preview](docs/readme_home_page.png)
 
