@@ -2,11 +2,11 @@ import type { ElementType } from "react";
 import { Bike, Car, Heart, ShieldCheck } from "lucide-react";
 import type { ServiceCostItem } from "@/components/ui/service-card";
 
-export type InsuranceCategory = "all" | "health-life" | "vehicle";
+export type InsuranceCategory = "health-life" | "vehicle";
 
 export interface InsurancePolicy {
   id: string;
-  category: Exclude<InsuranceCategory, "all">;
+  category: InsuranceCategory;
   title: string;
   highlights: string[];
   documents: string[];
@@ -17,7 +17,6 @@ export interface InsurancePolicy {
 }
 
 export const INSURANCE_CATEGORIES: { id: InsuranceCategory; label: string }[] = [
-  { id: "all", label: "All Policies" },
   { id: "health-life", label: "Health & Life" },
   { id: "vehicle", label: "Motor Insurance" },
 ];
@@ -28,113 +27,113 @@ export const INSURANCE_POLICIES: InsurancePolicy[] = [
     category: "health-life",
     title: "Health Insurance",
     highlights: [
-      "Cashless Billing: Zero cash upfront across network hospitals",
-      "Full Cover: Rooms, ICU, doctor visits & medicines",
-      "Annual Bonus: Cover increases each claim-free year",
-      "Claim Support: Direct assistance during hospital admission",
+      "Cashless Billing: Zero cash upfront at network hospitals",
+      "Full Cover: Room rent, ICU, doctor visits & medicines",
+      "No-Claim Bonus: Cover grows every claim-free year",
+      "Claim Support: Direct help during hospital admission",
     ],
     documents: [
-      "Aadhaar & PAN: For insured family members",
-      "Age Proof: Birth certificate or school card",
-      "Medical Records: Only if you have ongoing health issues",
-      "Old Policy: If switching or renewing existing plan",
+      "Aadhaar & PAN: For each insured family member",
+      "Age Proof: Birth certificate or school ID",
+      "Medical Records: Only if you have existing conditions",
+      "Old Policy: Only if porting or renewing",
     ],
     process: [
-      "Quick Call: Share family size, health history & budget",
-      "Compare: Review best plans from Star Health & Care",
-      "Direct Pay: Official secure insurer payment portal",
-      "Instant Cover: Policy card issued with 24/7 hospital help",
+      "Quick Call: Share ages, health history & budget",
+      "Compare: Review Star Health, Care & similar plans",
+      "Pay Direct: Pay on the insurer portal",
+      "Instant Cover: Policy card issued immediately",
     ],
     costs: [
-      { label: "Individual Plan", value: "Typically ₹5,000 – ₹18,000 / yr" },
-      { label: "Family Floater", value: "Typically ₹14,000 – ₹38,000 / yr" },
+      { label: "Individual Plan", value: "₹5,000 – ₹18,000 / yr (approx.)" },
+      { label: "Family Floater", value: "₹14,000 – ₹38,000 / yr (approx.)" },
     ],
     icon: Heart,
-    whatsAppPrompt: "I'd like help comparing health insurance plans for my family.",
+    whatsAppPrompt: "I'd like to compare family health insurance plans.",
   },
   {
     id: "life-insurance",
     category: "health-life",
     title: "Life Insurance",
     highlights: [
-      "Family Security: Guaranteed financial payout for loved ones",
-      "Govt Guarantee: 100% sovereign safety backed by LIC",
-      "Goal Savings: Grow funds for child future or pension",
-      "Tax-Free: Deposits & maturity payouts 100% tax exempt",
+      "Family Security: Guaranteed payout for your loved ones",
+      "Govt Backing: Sovereign guarantee backed by LIC",
+      "Goal Savings: Build funds for child milestones or retirement",
+      "Tax Benefits: Eligible deductions and tax-free maturity per IT rules",
     ],
     documents: [
-      "Aadhaar & PAN: Identity proof of applicant",
+      "Aadhaar & PAN: Applicant identity proof",
       "Income Proof: Salary slip, bank statement, or ITR",
-      "Nominee Details: Nominee ID proof and bank details",
-      "Medical: Arranged free of charge if required",
+      "Nominee Details: Nominee ID and bank details",
+      "Medical Check: Arranged free of cost if needed",
     ],
     process: [
-      "Needs Check: Calculate right cover for family expenses",
-      "Pick Plan: Pure family cover or guaranteed savings",
-      "Simple Form: Quick proposal submission with official receipt",
-      "Support: Lifetime help with nominees, updates & claims",
+      "Needs Check: Work out the cover your family needs",
+      "Pick Plan: Pure term cover or guaranteed savings",
+      "Quick Filing: Proposal submitted with official receipt",
+      "Lifetime Help: Ongoing support for nominees, updates & claims",
     ],
     costs: [
       { label: "Family Cover (₹50L – ₹1 Cr)", value: "From ₹600 – ₹1,800 / mo" },
       { label: "Guaranteed Savings", value: "Tailored to monthly savings goal" },
     ],
     icon: ShieldCheck,
-    whatsAppPrompt: "I'd like guidance on LIC term and savings plans.",
+    whatsAppPrompt: "I'd like advice on LIC term or savings plans.",
   },
   {
     id: "two-wheeler-insurance",
     category: "vehicle",
     title: "Two-Wheeler Insurance",
     highlights: [
-      "Instant Delivery: Official policy PDF on WhatsApp in minutes",
-      "Accident & Theft: Covers road crashes, theft, fire & storms",
-      "Zero Inspection: Instant renewal without bike check",
-      "Keep Discount: Transfer your existing no-claim discount",
+      "Instant PDF: Sent on WhatsApp in minutes",
+      "Accident & Theft: Covers crashes, theft, fire & storms",
+      "No Inspection: Renew active policies without a check",
+      "Keep NCB: Carry over your no-claim bonus",
     ],
     documents: [
       "Bike RC: Photo of Registration Certificate",
-      "Owner ID: Driving licence or Aadhaar card",
-      "Old Policy: To transfer your existing discount",
+      "Owner ID: Driving licence or Aadhaar",
+      "Old Policy: Previous year's policy copy",
     ],
     process: [
-      "Send RC: Share photo of bike RC and old policy",
-      "Compare: Instant quotes from HDFC, Tata & Bajaj",
+      "Send RC: Share bike RC photo and old policy",
+      "Compare: Quotes from HDFC, Tata & Bajaj",
       "Pay Direct: Secure link from the insurer",
-      "Get Policy: Download renewed policy PDF instantly",
+      "Get Policy: Renewed PDF sent right away",
     ],
     costs: [
-      { label: "Third-Party Legal Cover", value: "Approx. ₹1,200 – ₹2,800 / yr" },
-      { label: "Full Protection Package", value: "Based on bike model and age" },
+      { label: "Third-Party Legal Cover", value: "₹1,200 – ₹2,800 / yr (approx.)" },
+      { label: "Full Protection Package", value: "Depends on bike model and age" },
     ],
     icon: Bike,
-    whatsAppPrompt: "I'd like an instant quote for my two-wheeler insurance renewal.",
+    whatsAppPrompt: "I need a two-wheeler insurance quote.",
   },
   {
     id: "four-wheeler-(car)-insurance",
     category: "vehicle",
     title: "Four-Wheeler (Car) Insurance",
     highlights: [
-      "Cashless Repairs: Direct billing at authorized workshops",
-      "Zero Dep: Full parts payout with no deduction",
-      "24/7 Roadside: Free towing, flat tyre & battery jumps",
-      "Monsoon Shield: Engine cover against waterlogging",
+      "Cashless Repairs: Direct billing at authorized garages",
+      "Zero Dep: Full parts payout without depreciation cuts",
+      "24/7 Roadside: Towing, flat tyre & battery jump help",
+      "Engine Cover: Protection against monsoon waterlogging",
     ],
     documents: [
       "Car RC: Photo of Registration Certificate",
-      "Owner ID: Driving licence or Aadhaar card",
-      "Old Policy: To transfer your existing discount",
+      "Owner ID: Driving licence or Aadhaar",
+      "Old Policy: Previous year's policy copy",
     ],
     process: [
-      "Share RC: Send car details & old policy on WhatsApp",
-      "Compare: Review quotes with Zero Dep & Roadside Help",
-      "Pay Online: Direct payment with zero inspection",
-      "Drive Safe: Instant policy with cashless garage support",
+      "Share RC: Send car RC and old policy on WhatsApp",
+      "Compare: Quotes with Zero Dep & Roadside Help",
+      "Pay Direct: Online payment with no inspection",
+      "Drive Safe: Policy issued with cashless garage access",
     ],
     costs: [
-      { label: "Hatchback & Sedan", value: "Approx. ₹6,000 – ₹18,000 / yr" },
-      { label: "SUV & Luxury Cars", value: "Based on vehicle market value" },
+      { label: "Hatchback & Sedan", value: "₹6,000 – ₹18,000 / yr (approx.)" },
+      { label: "SUV & Luxury Cars", value: "Depends on vehicle IDV" },
     ],
     icon: Car,
-    whatsAppPrompt: "I need a quote and comparison for my car insurance renewal.",
+    whatsAppPrompt: "I need a car insurance renewal quote.",
   },
 ];

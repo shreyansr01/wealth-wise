@@ -10,13 +10,10 @@ import {
   INSURANCE_POLICIES,
   type InsuranceCategory,
 } from "@/lib/data/insurance";
-import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export default function InsuranceContent() {
-  const { firstName: clientFirstName } = siteConfig;
-
-  const [activeCategory, setActiveCategory] = useState<InsuranceCategory>("all");
+  const [activeCategory, setActiveCategory] = useState<InsuranceCategory>("health-life");
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
 
   const toggleDetails = (id: string) => {
@@ -46,16 +43,16 @@ export default function InsuranceContent() {
   }, []);
 
   const filteredPolicies = INSURANCE_POLICIES.filter(
-    (policy) => activeCategory === "all" || policy.category === activeCategory
+    (policy) => policy.category === activeCategory
   );
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
+    <div className="max-w-4xl mx-auto">
       {/* Header & Filter */}
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center mb-6 sm:mb-8">
         <SimplePageHeader
-          title="Insurance & Family Protection"
-          description="Health, life, and motor insurance with direct personal claim support."
+          title="Insurance"
+          description="Health, life, and motor cover with direct claim support."
         />
 
         <div className="inline-flex p-1 bg-stone-100/90 rounded-full border border-stone-200/70 overflow-x-auto no-scrollbar gap-1 max-w-full justify-start sm:justify-center">
@@ -65,7 +62,7 @@ export default function InsuranceContent() {
               type="button"
               onClick={() => setActiveCategory(category.id)}
               className={cn(
-                "px-3 sm:px-3.5 py-1.5 text-xs rounded-full font-medium transition-all whitespace-nowrap text-center",
+                "px-3 sm:px-3.5 py-1.5 text-xs sm:text-[13px] rounded-full font-medium transition-all whitespace-nowrap text-center",
                 activeCategory === category.id
                   ? "bg-white text-stone-900 shadow-xs font-semibold"
                   : "text-stone-600 hover:text-stone-900"
@@ -78,7 +75,7 @@ export default function InsuranceContent() {
       </div>
 
       {/* Policy Cards */}
-      <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-5 sm:space-y-7">
         {filteredPolicies.map((policy) => (
           <ServiceCard
             key={policy.id}
@@ -90,8 +87,6 @@ export default function InsuranceContent() {
             process={policy.process}
             costs={policy.costs}
             costsTabLabel="Premiums"
-            whatsAppUrl={getWhatsAppUrl(`Hi ${clientFirstName}, ${policy.whatsAppPrompt}`)}
-            ctaLabel="Get Quote on WhatsApp"
             isExpanded={!!expandedCards[policy.id]}
             onToggleDetails={() => toggleDetails(policy.id)}
           />
@@ -99,13 +94,13 @@ export default function InsuranceContent() {
       </div>
 
       {/* Cross-Navigation Next Step */}
-      <div className="pt-2 sm:pt-4 text-center">
-        <p className="text-xs sm:text-sm text-stone-500">
-          Family protected? See how your savings can grow over time.
+      <div className="mt-8 sm:mt-10 pt-2 sm:pt-4 text-center">
+        <p className="text-sm text-stone-500">
+          Protection sorted? See how SIPs build long-term wealth.
         </p>
         <Link
           href="/invest"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-900 mt-1.5 transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:text-emerald-900 mt-1.5 transition-colors group"
         >
           <span>Explore Mutual Funds &amp; SIPs</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

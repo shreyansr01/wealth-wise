@@ -48,8 +48,8 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-playfair-display), Georgia, serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-newsreader), Georgia, serif;
+    letter-spacing: -0.015em;
   }
 
   body,
@@ -58,7 +58,7 @@
   button,
   select,
   textarea {
-    font-family: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-plus-jakarta-sans), var(--font-noto-bengali), -apple-system, BlinkMacSystemFont, sans-serif;
   }
 }
 

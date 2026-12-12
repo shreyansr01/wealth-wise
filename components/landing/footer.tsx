@@ -16,11 +16,10 @@ export default function Footer() {
   ];
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-[310px] z-50 md:hidden">
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] z-50 md:hidden">
       {/* Warm Frosted Glass Floating Dock */}
-      <div 
-        className="bg-white/90 backdrop-blur-xl border border-stone-200/70 shadow-[0_10px_30px_-6px_rgba(28,25,23,0.07),0_4px_12px_-4px_rgba(28,25,23,0.04)] rounded-2xl py-1 px-1 flex justify-around items-center" 
-        role="tablist" 
+      <nav
+        className="bg-white/90 backdrop-blur-xl border border-stone-200/70 shadow-[0_10px_30px_-6px_rgba(28,25,23,0.07),0_4px_12px_-4px_rgba(28,25,23,0.04)] rounded-2xl py-1 px-1 flex justify-around items-center"
         aria-label="Primary navigation"
       >
         {tabs.map((tab) => {
@@ -28,12 +27,11 @@ export default function Footer() {
           const isActive = pathname === tab.href;
 
           return (
-            <Link 
-              href={tab.href} 
-              key={tab.id} 
-              className="relative flex flex-col items-center justify-center py-1 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40 transition-all duration-200 ease-out w-1/5 group active:scale-95" 
-              role="tab" 
-              aria-selected={isActive} 
+            <Link
+              href={tab.href}
+              key={tab.id}
+              className="relative flex flex-col items-center justify-center py-1 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40 transition-all duration-200 ease-out w-1/5 group active:scale-95"
+              aria-current={isActive ? "page" : undefined}
               aria-label={tab.ariaLabel}
             >
               {/* Icon Container */}
@@ -50,7 +48,7 @@ export default function Footer() {
                     w-[18px] h-[18px] sm:w-[19px] sm:h-[19px] transition-all duration-200
                     ${isActive 
                       ? "text-emerald-800 scale-105" 
-                      : "text-stone-400 group-hover:text-stone-700"}
+                      : "text-stone-500 group-hover:text-stone-800"}
                   `} 
                   aria-hidden="true" 
                 />
@@ -62,7 +60,7 @@ export default function Footer() {
                   text-[10px] sm:text-[10.5px] tracking-tight transition-all duration-200 font-medium
                   ${isActive 
                     ? "text-emerald-900 font-semibold" 
-                    : "text-stone-400 group-hover:text-stone-700"}
+                    : "text-stone-500 group-hover:text-stone-800"}
                 `}
               >
                 {tab.label}
@@ -70,7 +68,7 @@ export default function Footer() {
             </Link>
           );
         })}
-      </div>
+      </nav>
     </div>
   );
 }

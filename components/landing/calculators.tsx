@@ -11,10 +11,9 @@ import ChildMarriageCalculator from "@/components/calculators/child-marriage-pla
 import RetirementPlanner from "@/components/calculators/retirement-planner";
 import { cn } from "@/lib/utils";
 
-type CalculatorCategory = "all" | "investment" | "education" | "retirement" | "marriage";
+type CalculatorCategory = "investment" | "education" | "retirement" | "marriage";
 
 const CALCULATOR_CATEGORIES: { id: CalculatorCategory; label: string }[] = [
-  { id: "all", label: "All Planners" },
   { id: "investment", label: "SIP / Lump Sum" },
   { id: "education", label: "Child Education" },
   { id: "retirement", label: "Retirement" },
@@ -22,7 +21,7 @@ const CALCULATOR_CATEGORIES: { id: CalculatorCategory; label: string }[] = [
 ];
 
 export default function CalculatorsContent() {
-  const [activeCategory, setActiveCategory] = useState<CalculatorCategory>("all");
+  const [activeCategory, setActiveCategory] = useState<CalculatorCategory>("investment");
   const { filterScrollRef, cancelAnimation, scrollForSelection } = useMobileFilterScroll();
 
   const handleCategorySelect = useCallback(
@@ -39,13 +38,13 @@ export default function CalculatorsContent() {
       if (!hash) return;
       const id = hash.substring(1).toLowerCase();
       if (id.includes("investment")) {
-        handleCategorySelect("investment", 1);
+        handleCategorySelect("investment", 0);
       } else if (id.includes("education")) {
-        handleCategorySelect("education", 2);
+        handleCategorySelect("education", 1);
       } else if (id.includes("income") || id.includes("retirement")) {
-        handleCategorySelect("retirement", 3);
+        handleCategorySelect("retirement", 2);
       } else if (id.includes("marriage") || id.includes("wedding")) {
-        handleCategorySelect("marriage", 4);
+        handleCategorySelect("marriage", 3);
       }
     };
 
@@ -57,11 +56,10 @@ export default function CalculatorsContent() {
   return (
     <div className="max-w-4xl mx-auto">
       {/* Header & Category Filter */}
-      <div className="flex flex-col items-center mb-5 sm:mb-6">
+      <div className="flex flex-col items-center mb-6 sm:mb-8">
         <SimplePageHeader
           title="Financial Calculators"
-          description="Plan your investments, education funds, retirement corpus, and life milestones."
-          className="mb-4 sm:mb-5"
+          description="Plan SIPs, college costs, marriage, and retirement."
         />
 
         <div
@@ -75,7 +73,7 @@ export default function CalculatorsContent() {
               type="button"
               onClick={() => handleCategorySelect(category.id, idx)}
               className={cn(
-                "px-3.5 py-1.5 text-xs rounded-full font-medium transition-all shrink-0",
+                "px-3.5 py-1.5 text-xs sm:text-[13px] rounded-full font-medium transition-all shrink-0",
                 activeCategory === category.id
                   ? "bg-white text-stone-900 shadow-xs font-semibold"
                   : "text-stone-600 hover:text-stone-900"
@@ -87,28 +85,28 @@ export default function CalculatorsContent() {
         </div>
       </div>
 
-      {/* Calculator Cards */}
-      <div className="space-y-8 sm:space-y-10">
-        {(activeCategory === "all" || activeCategory === "investment") && (
-          <div id="investment-calculator" className="scroll-mt-28">
+      {/* Active Calculator */}
+      <div>
+        {activeCategory === "investment" && (
+          <div id="investment-calculator" className="scroll-mt-24">
             <InvestmentCalculator />
           </div>
         )}
 
-        {(activeCategory === "all" || activeCategory === "education") && (
-          <div id="child-education-calculator" className="scroll-mt-28">
+        {activeCategory === "education" && (
+          <div id="child-education-calculator" className="scroll-mt-24">
             <ChildEducationCalculatorWithToggle />
           </div>
         )}
 
-        {(activeCategory === "all" || activeCategory === "retirement") && (
-          <div id="income-planning-calculator" className="scroll-mt-28">
+        {activeCategory === "retirement" && (
+          <div id="income-planning-calculator" className="scroll-mt-24">
             <RetirementPlanner />
           </div>
         )}
 
-        {(activeCategory === "all" || activeCategory === "marriage") && (
-          <div id="child-marriage-calculator" className="scroll-mt-28">
+        {activeCategory === "marriage" && (
+          <div id="child-marriage-calculator" className="scroll-mt-24">
             <ChildMarriageCalculator />
           </div>
         )}
@@ -116,14 +114,14 @@ export default function CalculatorsContent() {
 
       {/* Cross-Navigation Next Step */}
       <div className="mt-8 sm:mt-10 pt-2 sm:pt-4 text-center">
-        <p className="text-xs sm:text-sm text-stone-500">
-          Ready to start investing toward your goals?
+        <p className="text-sm text-stone-500">
+          Ready to start?
         </p>
         <Link
           href="/invest"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-900 mt-1.5 transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:text-emerald-900 mt-1.5 transition-colors group"
         >
-          <span>Explore Mutual Fund Investments</span>
+          <span>See How Mutual Fund SIPs Work</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

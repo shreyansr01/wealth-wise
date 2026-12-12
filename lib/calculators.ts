@@ -172,7 +172,12 @@ export function calculateEducationPlan(
   const shortfall = Math.max(0, projectedCost - savingsFV);
 
   if (shortfall === 0) {
-    return { projectedCost, monthlyInvestment: 0, yearsUntilEducation, shortfall: 0 };
+    return {
+      projectedCost: Math.round(projectedCost),
+      monthlyInvestment: 0,
+      yearsUntilEducation,
+      shortfall: 0,
+    };
   }
 
   // 4. Monthly Investment Needed (classic Target SIP formula)

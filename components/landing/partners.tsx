@@ -22,9 +22,9 @@ const Partners = ({ className }: { className?: string }) => {
     return (
         <section className={cn("pb-4 sm:pb-8", className)}>
             <div className="container mx-auto px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center text-center mb-8 sm:mb-10">
-                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif text-stone-900 tracking-tight">
-                        Partnered with India&apos;s Leading Financial Institutions
+                <div className="flex flex-col items-center justify-center text-center mb-6 sm:mb-8">
+                    <h2 className="text-2xl sm:text-[30px] font-semibold font-serif text-stone-900 tracking-[-0.015em] leading-tight">
+                        Fund Houses &amp; Insurers We Work With
                     </h2>
                 </div>
                 <div
@@ -33,17 +33,17 @@ const Partners = ({ className }: { className?: string }) => {
                 >
                     <ul 
                         className="flex items-center justify-center md:justify-start [&_li]:mx-2 sm:[&_li]:mx-3.5 
-                        animate-infinite-scroll group-hover:[animation-play-state:paused]"
+                        animate-infinite-scroll motion-reduce:animate-none group-hover:[animation-play-state:paused]"
                     >
                         {partnerLogos.map((logo, index) => (
                             <li key={index} className="flex-shrink-0">
-                                <div className="h-[72px] sm:h-24 w-[136px] sm:w-44 rounded-2xl border border-stone-200/80 bg-white flex items-center justify-center p-2.5 sm:p-4 shadow-2xs hover:border-stone-300 hover:shadow-xs transition-all duration-200 overflow-hidden">
+                                <div className="h-[82px] sm:h-[94px] w-[156px] sm:w-48 rounded-2xl border border-stone-200/60 bg-white/80 flex items-center justify-center p-2.5 sm:p-3.5 shadow-2xs hover:border-stone-300/80 hover:bg-white transition-all duration-200 overflow-hidden">
                                     <Image 
                                         src={logo.src} 
                                         alt={logo.alt} 
-                                        width={120} 
-                                        height={50} 
-                                        className="max-h-9 sm:max-h-12 max-w-[95px] sm:max-w-[118px] w-auto h-auto object-contain" 
+                                        width={144} 
+                                        height={60} 
+                                        className="max-h-12 sm:max-h-14 max-w-[122px] sm:max-w-[140px] w-auto h-auto object-contain mix-blend-multiply" 
                                     />
                                 </div>
                             </li>
@@ -51,18 +51,18 @@ const Partners = ({ className }: { className?: string }) => {
                     </ul>
                     <ul 
                         className="flex items-center justify-center md:justify-start [&_li]:mx-2 sm:[&_li]:mx-3.5 
-                        animate-infinite-scroll group-hover:[animation-play-state:paused]" 
+                        animate-infinite-scroll motion-reduce:animate-none group-hover:[animation-play-state:paused]" 
                         aria-hidden="true"
                     >
                         {partnerLogos.map((logo, index) => (
                             <li key={index} className="flex-shrink-0">
-                                <div className="h-[72px] sm:h-24 w-[136px] sm:w-44 rounded-2xl border border-stone-200/80 bg-white flex items-center justify-center p-2.5 sm:p-4 shadow-2xs hover:border-stone-300 hover:shadow-xs transition-all duration-200 overflow-hidden">
+                                <div className="h-[82px] sm:h-[94px] w-[156px] sm:w-48 rounded-2xl border border-stone-200/60 bg-white/80 flex items-center justify-center p-2.5 sm:p-3.5 shadow-2xs hover:border-stone-300/80 hover:bg-white transition-all duration-200 overflow-hidden">
                                     <Image 
                                         src={logo.src} 
                                         alt={logo.alt} 
-                                        width={120} 
-                                        height={50} 
-                                        className="max-h-9 sm:max-h-12 max-w-[95px] sm:max-w-[118px] w-auto h-auto object-contain" 
+                                        width={144} 
+                                        height={60} 
+                                        className="max-h-12 sm:max-h-14 max-w-[122px] sm:max-w-[140px] w-auto h-auto object-contain mix-blend-multiply" 
                                     />
                                 </div>
                             </li>

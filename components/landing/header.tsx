@@ -49,10 +49,10 @@ export default function Header() {
               alt={`${clientName} Logo`}
               width={32}
               height={32}
-              className="w-7 h-7 sm:w-[30px] sm:h-[30px] object-contain transition-transform duration-200 group-hover:scale-105"
+              className="w-7 h-7 sm:w-[30px] sm:h-[30px] object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
               priority
             />
-            <span className="text-[15px] sm:text-base font-bold font-serif text-stone-900 tracking-tight">
+            <span className="text-[17px] sm:text-lg font-semibold font-serif text-stone-900 tracking-[-0.015em] leading-none translate-y-[1.5px]">
               WealthWise
             </span>
           </Link>
@@ -65,7 +65,8 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
                     isActive
                       ? "bg-white text-emerald-900 shadow-sm font-semibold"
                       : "text-stone-600 hover:text-stone-900 hover:bg-white/50"
@@ -80,13 +81,13 @@ export default function Header() {
           {/* Right - Subtle Direct Contact Link */}
           <div className="flex items-center gap-2">
             <a
-              href={getWhatsAppUrl()}
+              href={getWhatsAppUrl(`Hi ${siteConfig.firstName}, I'd like to connect.`)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Connect on WhatsApp"
-              className="group inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-stone-200/90 bg-white/80 hover:bg-emerald-600 hover:border-emerald-600 text-stone-700 hover:text-white text-xs font-medium shadow-2xs hover:shadow-xs transition-all duration-200 ease-out"
+              className="group inline-flex items-center gap-1.5 h-8 sm:h-9 px-3.5 rounded-full border border-stone-200/90 bg-white/85 hover:bg-emerald-700 hover:border-emerald-700 text-stone-700 hover:text-white text-xs sm:text-[13px] font-medium shadow-2xs hover:shadow-xs transition-all duration-200 ease-out"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white transition-colors duration-200" />
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-700 group-hover:text-white transition-colors duration-200" />
               <span>WhatsApp</span>
             </a>
           </div>

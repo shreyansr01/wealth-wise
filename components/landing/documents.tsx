@@ -11,13 +11,10 @@ import {
   DOCUMENT_SERVICES,
   type DocumentCategory,
 } from "@/lib/data/documents";
-import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export default function DocumentsContent() {
-  const { firstName: clientFirstName } = siteConfig;
-
-  const [activeCategory, setActiveCategory] = useState<DocumentCategory>("all");
+  const [activeCategory, setActiveCategory] = useState<DocumentCategory>("personal");
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
   const { filterScrollRef, cancelAnimation, scrollForSelection } = useMobileFilterScroll();
 
@@ -47,7 +44,7 @@ export default function DocumentsContent() {
         id.includes("passport") ||
         id.includes("marriage")
       ) {
-        handleCategorySelect("personal", 1);
+        handleCategorySelect("personal", 0);
       } else if (
         id.includes("driving") ||
         id.includes("licence") ||
@@ -55,7 +52,7 @@ export default function DocumentsContent() {
         id.includes("ownership") ||
         id.includes("rto")
       ) {
-        handleCategorySelect("vehicle", 2);
+        handleCategorySelect("vehicle", 1);
       } else if (
         id.includes("tax") ||
         id.includes("trade") ||
@@ -64,7 +61,7 @@ export default function DocumentsContent() {
         id.includes("business") ||
         id.includes("p.tax")
       ) {
-        handleCategorySelect("business", 3);
+        handleCategorySelect("business", 2);
       }
     };
 
@@ -74,16 +71,16 @@ export default function DocumentsContent() {
   }, [handleCategorySelect]);
 
   const filteredServices = DOCUMENT_SERVICES.filter(
-    (service) => activeCategory === "all" || service.category === activeCategory
+    (service) => service.category === activeCategory
   );
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
+    <div className="max-w-4xl mx-auto">
       {/* Header & Segmented Category Filter */}
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center mb-6 sm:mb-8">
         <SimplePageHeader
-          title="Document &amp; Legal Services"
-          description="Assistance with government IDs, vehicle paperwork, trade permits, and tax filing."
+          title="Document Services"
+          description="Help with PAN, Aadhaar, RTO transfers, trade permits, and ITRs."
         />
 
         <div
@@ -97,7 +94,7 @@ export default function DocumentsContent() {
               type="button"
               onClick={() => handleCategorySelect(category.id, idx)}
               className={cn(
-                "px-3 sm:px-3.5 py-1.5 text-xs rounded-full font-medium transition-all whitespace-nowrap text-center shrink-0",
+                "px-3 sm:px-3.5 py-1.5 text-xs sm:text-[13px] rounded-full font-medium transition-all whitespace-nowrap text-center shrink-0",
                 activeCategory === category.id
                   ? "bg-white text-stone-900 shadow-xs font-semibold"
                   : "text-stone-600 hover:text-stone-900"
@@ -110,7 +107,7 @@ export default function DocumentsContent() {
       </div>
 
       {/* Service Cards */}
-      <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-5 sm:space-y-7">
         {filteredServices.map((service) => (
           <ServiceCard
             key={service.id}
@@ -121,7 +118,6 @@ export default function DocumentsContent() {
             documents={service.documents}
             process={service.process}
             costs={service.costs}
-            whatsAppUrl={getWhatsAppUrl(`Hi ${clientFirstName}, ${service.whatsAppPrompt}`)}
             isExpanded={!!expandedCards[service.id]}
             onToggleDetails={() => toggleDetails(service.id)}
             extraAnchors={
@@ -137,13 +133,13 @@ export default function DocumentsContent() {
       </div>
 
       {/* Cross-Navigation Next Step */}
-      <div className="pt-2 sm:pt-4 text-center">
-        <p className="text-xs sm:text-sm text-stone-500">
-          Need coverage for your health, life, or vehicle?
+      <div className="mt-8 sm:mt-10 pt-2 sm:pt-4 text-center">
+        <p className="text-sm text-stone-500">
+          Paperwork sorted? Protect your family and vehicle too.
         </p>
         <Link
           href="/insurance"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-900 mt-1.5 transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:text-emerald-900 mt-1.5 transition-colors group"
         >
           <span>Explore Insurance Plans</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

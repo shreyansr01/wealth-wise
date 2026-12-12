@@ -41,3 +41,32 @@ export function formatLargeNumber(value: number | string | null | undefined): st
 
   return `${isNegative ? '-' : ''}₹${roundedValue.toLocaleString('en-IN')}`;
 }
+
+/**
+ * Format rupee amounts compactly (Cr / L / K) for tight spaces like chart centers.
+ */
+export function formatCompactCurrency(value: number | null | undefined): string {
+  if (value === null || value === undefined || isNaN(value)) return "₹0";
+
+  const isNegative = value < 0;
+  const abs = Math.abs(value);
+  const prefix = isNegative ? "-" : "";
+
+  const trimTrailingZero = (num: number, decimals = 1) =>
+    num.toFixed(decimals).replace(/\.0+$/, "");
+
+  if (abs >= 10000000) {
+    const cr = abs / 10000000;
+    return `${prefix}₹${trimTrailingZero(cr, cr >= 100 ? 0 : 1)} Cr`;
+  }
+  if (abs >= 100000) {
+    const l = abs / 100000;
+    return `${prefix}₹${trimTrailingZero(l, l >= 100 ? 0 : 1)} L`;
+  }
+  if (abs >= 1000) {
+    const k = abs / 1000;
+    return `${prefix}₹${trimTrailingZero(k, k >= 100 ? 0 : 1)} K`;
+  }
+
+  return `${prefix}₹${Math.floor(abs).toLocaleString("en-IN")}`;
+}

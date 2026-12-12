@@ -9,7 +9,7 @@ interface ScrollToTopProps {
   className?: string;
 }
 
-export function ScrollToTop({ threshold = 400, className }: ScrollToTopProps) {
+export function ScrollToTop({ threshold = 650, className }: ScrollToTopProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {

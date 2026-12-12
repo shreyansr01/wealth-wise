@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { formatLargeNumber, formatWithCommas, removeCommas } from "../../lib/number-formatting";
+import { formatCompactCurrency, formatLargeNumber, formatWithCommas, removeCommas } from "../../lib/number-formatting";
 
 type FormatCase = {
   input: number | string | null | undefined;
@@ -54,6 +54,24 @@ export function runFormattingTests(): void {
       removeCommas(value),
       testCase.input.includes(".") ? testCase.input : testCase.input,
       `removeCommas should recover original digits`,
+    );
+  }
+
+  const compactCases: { input: number | null | undefined; expected: string }[] = [
+    { input: 0, expected: "₹0" },
+    { input: 850, expected: "₹850" },
+    { input: 48000, expected: "₹48 K" },
+    { input: 6050000, expected: "₹60.5 L" },
+    { input: 48777199716, expected: "₹4878 Cr" },
+    { input: 12500000, expected: "₹1.3 Cr" },
+    { input: null, expected: "₹0" },
+  ];
+
+  for (const testCase of compactCases) {
+    assert.equal(
+      formatCompactCurrency(testCase.input),
+      testCase.expected,
+      `formatCompactCurrency(${String(testCase.input)}) should be ${testCase.expected}`,
     );
   }
 }

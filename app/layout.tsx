@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display, Noto_Sans_Bengali } from "next/font/google";
+import { Plus_Jakarta_Sans, Newsreader, Noto_Sans_Bengali } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: '--font-plus-jakarta-sans' });
-const playfairDisplay = Playfair_Display({ subsets: ["latin"], variable: '--font-playfair-display' });
-const notoSansBengali = Noto_Sans_Bengali({ 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  display: "swap",
+  axes: ["opsz"],
+});
+const notoSansBengali = Noto_Sans_Bengali({
   weight: ["400", "500", "600", "700"],
-  subsets: ["bengali"], 
-  variable: '--font-noto-bengali',
-  display: 'swap'
+  subsets: ["bengali"],
+  variable: "--font-noto-bengali",
+  display: "swap",
 });
 
 const defaultTitle = `WealthWise — Financial Advisory | ${siteConfig.name}`;
@@ -20,7 +29,7 @@ export const metadata: Metadata = {
     default: defaultTitle,
     template: "%s | WealthWise",
   },
-  description: "Clear financial planning, insurance advisory, mutual fund investments, and document services with 19+ years of experience in Kolkata & West Bengal.",
+  description: "Mutual funds, insurance, tax filing, and document services with 19+ years of experience in Kolkata & West Bengal.",
   keywords: [
     "Financial Advisor Kolkata",
     siteConfig.name,
@@ -39,7 +48,7 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: "WealthWise Financial Advisory",
     title: defaultTitle,
-    description: "Clear financial planning, insurance advisory, mutual fund investments, and document services with 19+ years of experience in Kolkata.",
+    description: "Mutual funds, insurance, tax filing, and document services with 19+ years of experience in Kolkata.",
     images: [
       {
         url: "/android-chrome-512x512.png",
@@ -52,7 +61,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: defaultTitle,
-    description: "Clear financial planning, insurance advisory, and mutual fund investments with 19+ years of experience in Kolkata.",
+    description: "Mutual funds, insurance, and financial planning with 19+ years of experience in Kolkata.",
     images: ["/android-chrome-512x512.png"],
   },
   icons: {
@@ -75,7 +84,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${plusJakartaSans.variable} ${playfairDisplay.variable} ${notoSansBengali.variable}`}>
+      <body className={`${plusJakartaSans.variable} ${newsreader.variable} ${notoSansBengali.variable}`}>
         {children}
       </body>
     </html>

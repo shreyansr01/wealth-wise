@@ -27,7 +27,7 @@ const RISK_BADGE_CLASSES: Record<CategoryGuideRow["risk"]["level"], string> = {
 
 export default function InvestFaq() {
   const [lang, setLang] = useState<FaqLanguage>("en");
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [activeCategory, setActiveCategory] = useState<string>(INVEST_FAQ_CATEGORIES[0].id);
   const { filterScrollRef, cancelAnimation, scrollForSelection, alignImmediate } =
     useMobileFilterScroll();
 
@@ -38,31 +38,29 @@ export default function InvestFaq() {
 
   // Keep active filter properly aligned at the left edge when language switches
   useEffect(() => {
-    const activeIndex =
-      activeCategory === "all"
-        ? 0
-        : INVEST_FAQ_CATEGORIES.findIndex((c) => c.id === activeCategory) + 1;
+    const activeIndex = Math.max(
+      0,
+      INVEST_FAQ_CATEGORIES.findIndex((c) => c.id === activeCategory)
+    );
 
     const frameId = requestAnimationFrame(() => alignImmediate(activeIndex));
     return () => cancelAnimationFrame(frameId);
   }, [lang, activeCategory, alignImmediate]);
 
   const displayedItems =
-    activeCategory === "all"
-      ? INVEST_FAQ_CATEGORIES.flatMap((cat) => cat.items)
-      : (INVEST_FAQ_CATEGORIES.find((c) => c.id === activeCategory)?.items ?? []);
+    INVEST_FAQ_CATEGORIES.find((c) => c.id === activeCategory)?.items ?? [];
 
   return (
     <AnimatedSection animation="fade-up" delay={50} duration={350}>
       <div className={cn("w-full", lang === "bn" ? "font-bengali" : "font-sans")}>
         {/* Header & Segmented Filter */}
-        <div className="text-center mb-6 sm:mb-7 flex flex-col items-center">
-          <div className="inline-flex p-1 bg-stone-100/90 rounded-full border border-stone-200/70 mb-3.5 shadow-2xs">
+        <div className="text-center mb-6 sm:mb-8 flex flex-col items-center">
+          <div className="inline-flex p-1 bg-stone-100/90 rounded-full border border-stone-200/70 mb-4 shadow-2xs">
             <button
               type="button"
               onClick={() => setLang("en")}
               className={cn(
-                "px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer",
+                "px-3.5 py-1 rounded-full text-xs sm:text-[13px] font-medium transition-all cursor-pointer",
                 lang === "en"
                   ? "bg-white text-stone-900 shadow-xs font-semibold"
                   : "text-stone-600 hover:text-stone-900"
@@ -75,7 +73,7 @@ export default function InvestFaq() {
               type="button"
               onClick={() => setLang("bn")}
               className={cn(
-                "px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer font-bengali",
+                "px-3.5 py-1 rounded-full text-xs sm:text-[13px] font-medium transition-all cursor-pointer font-bengali",
                 lang === "bn"
                   ? "bg-white text-stone-900 shadow-xs font-semibold"
                   : "text-stone-600 hover:text-stone-900"
@@ -88,25 +86,25 @@ export default function InvestFaq() {
 
           <h2
             className={cn(
-              "tracking-tight mb-2",
+              "mb-1.5",
               lang === "bn"
-                ? "text-2xl sm:text-3xl font-bold font-bengali text-stone-900"
-                : "text-xl sm:text-2xl font-bold font-serif text-stone-900"
+                ? "text-[22px] sm:text-[28px] font-bold font-bengali text-stone-900 leading-snug tracking-tight"
+                : "text-[22px] sm:text-[30px] font-semibold font-serif text-stone-900 tracking-[-0.015em] leading-tight"
             )}
           >
             {lang === "en" ? "Frequently Asked Questions" : "সাধারণ জিজ্ঞাসা ও উত্তর"}
           </h2>
           <p
             className={cn(
-              "text-stone-600 max-w-md mx-auto mb-4",
+              "text-stone-600 max-w-lg mx-auto mb-5 sm:mb-6 leading-snug sm:leading-normal",
               lang === "bn"
-                ? "text-xs sm:text-[13.5px] leading-relaxed font-bengali"
-                : "text-xs sm:text-sm leading-normal text-pretty font-sans"
+                ? "text-[14px] sm:text-[15px] font-bengali"
+                : "text-[14px] sm:text-base text-pretty font-sans"
             )}
           >
             {lang === "en"
-              ? "Clear answers on safety, returns, withdrawals, and taxes before you invest."
-              : "টাকার নিরাপত্তা, রিটার্ন, উইথড্রয়াল ও ট্যাক্স সংক্রান্ত জরুরি তথ্য।"}
+              ? "Straight answers on safety, returns, withdrawals, and taxes."
+              : "টাকার নিরাপত্তা, রিটার্ন, উইথড্রয়াল ও ট্যাক্সের সহজ উত্তর।"}
           </p>
 
           <div
@@ -114,27 +112,14 @@ export default function InvestFaq() {
             onTouchStart={cancelAnimation}
             className="inline-flex p-1 bg-stone-100/90 rounded-full border border-stone-200/70 overflow-x-auto no-scrollbar gap-1 max-w-full justify-start sm:justify-center"
           >
-            <button
-              type="button"
-              onClick={() => handleCategorySelect("all", 0)}
-              className={cn(
-                "px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap text-center cursor-pointer shrink-0",
-                lang === "bn" && "font-bengali text-xs sm:text-[13px]",
-                activeCategory === "all"
-                  ? "bg-white text-stone-900 shadow-xs font-semibold"
-                  : "text-stone-600 hover:text-stone-900"
-              )}
-            >
-              {lang === "en" ? "All Questions" : "সব প্রশ্ন"}
-            </button>
             {INVEST_FAQ_CATEGORIES.map((cat, idx) => (
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => handleCategorySelect(cat.id, idx + 1)}
+                onClick={() => handleCategorySelect(cat.id, idx)}
                 className={cn(
-                  "px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap text-center cursor-pointer shrink-0",
-                  lang === "bn" && "font-bengali text-xs sm:text-[13px]",
+                  "px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-all whitespace-nowrap text-center cursor-pointer shrink-0",
+                  lang === "bn" && "font-bengali text-[13px]",
                   activeCategory === cat.id
                     ? "bg-white text-stone-900 shadow-xs font-semibold"
                     : "text-stone-600 hover:text-stone-900"
@@ -157,20 +142,20 @@ export default function InvestFaq() {
               >
                 <AccordionTrigger
                   className={cn(
-                    "text-left font-medium text-stone-900 hover:text-emerald-800 hover:no-underline py-3.5 sm:py-4 group",
+                    "text-left font-medium text-stone-900 hover:text-emerald-800 hover:no-underline py-4 group",
                     lang === "bn"
-                      ? "text-sm sm:text-base font-bengali leading-relaxed"
-                      : "text-xs sm:text-sm font-sans leading-snug"
+                      ? "text-[15px] sm:text-base font-bengali leading-relaxed"
+                      : "text-sm sm:text-[15px] font-sans leading-snug"
                   )}
                 >
                   <span className="pr-4">{item.question[lang]}</span>
                 </AccordionTrigger>
                 <AccordionContent
                   className={cn(
-                    "text-stone-600 pb-3.5 sm:pb-4 pr-2 sm:pr-4",
+                    "text-stone-600 pb-4 pr-2 sm:pr-4 leading-relaxed",
                     lang === "bn"
-                      ? "text-xs sm:text-[14px] font-bengali leading-relaxed"
-                      : "text-xs sm:text-[13px] font-sans leading-relaxed"
+                      ? "text-sm sm:text-[15px] font-bengali"
+                      : "text-[13.5px] sm:text-sm font-sans"
                   )}
                 >
                   <p>{item.answer[lang]}</p>
@@ -183,7 +168,7 @@ export default function InvestFaq() {
                             <tr
                               className={cn(
                                 "border-b border-stone-200/80 bg-stone-100/90 text-stone-700 font-semibold",
-                                lang === "bn" ? "text-xs sm:text-[13px] font-bengali" : "text-xs font-sans"
+                                lang === "bn" ? "text-xs sm:text-[13.5px] font-bengali" : "text-xs sm:text-[13px] font-sans"
                               )}
                             >
                               <th className="w-[42%] px-4 py-3">
@@ -196,16 +181,16 @@ export default function InvestFaq() {
                                 {lang === "en" ? "Risk Level" : "ঝুঁকির মাত্রা"}
                               </th>
                               <th className="w-[18%] px-4 py-3 whitespace-nowrap">
-                                {lang === "en" ? "Expected Return" : "সম্ভাব্য রিটার্ন"}
+                                {lang === "en" ? "Historical Range*" : "অতীত গড় রিটার্ন*"}
                               </th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-stone-100 bg-white">
                             {CATEGORY_GUIDE_DATA.map((row, rIdx) => (
                               <tr key={rIdx} className="hover:bg-stone-50/70 transition-colors">
-                                <td className="px-4 py-3 sm:py-3.5">
+                                <td className="px-4 py-3.5">
                                   <div className="flex items-start gap-2.5">
-                                    <span className="w-5 h-5 rounded-full bg-stone-100 text-stone-600 font-semibold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5 border border-stone-200/70">
+                                    <span className="w-5 h-5 rounded-full bg-stone-100 text-stone-600 font-semibold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5 border border-stone-200/70 tabular-nums">
                                       {rIdx + 1}
                                     </span>
                                     <div>
@@ -213,18 +198,18 @@ export default function InvestFaq() {
                                         className={cn(
                                           "font-semibold text-stone-900 leading-snug",
                                           lang === "bn"
-                                            ? "text-xs sm:text-[14px] font-bengali"
-                                            : "text-xs sm:text-[13px] font-sans"
+                                            ? "text-sm sm:text-[15px] font-bengali"
+                                            : "text-[13.5px] sm:text-sm font-sans"
                                         )}
                                       >
                                         {row.name[lang]}
                                       </div>
                                       <div
                                         className={cn(
-                                          "text-stone-500 mt-0.5 font-normal leading-normal",
+                                          "text-stone-500 mt-0.5 font-normal leading-relaxed",
                                           lang === "bn"
-                                            ? "text-[11.5px] sm:text-xs font-bengali"
-                                            : "text-[11px] font-sans"
+                                            ? "text-xs sm:text-[13px] font-bengali"
+                                            : "text-xs font-sans"
                                         )}
                                       >
                                         {row.purpose[lang]}
@@ -234,19 +219,19 @@ export default function InvestFaq() {
                                 </td>
                                 <td
                                   className={cn(
-                                    "px-4 py-3 sm:py-3.5 whitespace-nowrap text-stone-700 font-medium",
+                                    "px-4 py-3.5 whitespace-nowrap text-stone-700 font-medium tabular-nums",
                                     lang === "bn"
-                                      ? "text-xs sm:text-[13.5px] font-bengali"
-                                      : "text-xs sm:text-sm font-sans"
+                                      ? "text-xs sm:text-sm font-bengali"
+                                      : "text-[13px] sm:text-sm font-sans"
                                   )}
                                 >
                                   {row.horizon[lang]}
                                 </td>
-                                <td className="px-4 py-3 sm:py-3.5 whitespace-nowrap">
+                                <td className="px-4 py-3.5 whitespace-nowrap">
                                   <span
                                     className={cn(
                                       "inline-block px-2.5 py-0.5 rounded-full font-medium border",
-                                      lang === "bn" ? "text-[11px] font-bengali" : "text-[10px] font-sans",
+                                      lang === "bn" ? "text-xs font-bengali" : "text-[11px] font-sans",
                                       RISK_BADGE_CLASSES[row.risk.level]
                                     )}
                                   >
@@ -255,10 +240,10 @@ export default function InvestFaq() {
                                 </td>
                                 <td
                                   className={cn(
-                                    "px-4 py-3 sm:py-3.5 whitespace-nowrap font-bold text-stone-900 tabular-nums",
+                                    "px-4 py-3.5 whitespace-nowrap font-bold text-stone-900 tabular-nums",
                                     lang === "bn"
-                                      ? "text-xs sm:text-sm font-bengali"
-                                      : "text-xs sm:text-[13px] font-sans"
+                                      ? "text-[13px] sm:text-sm font-bengali"
+                                      : "text-[13px] sm:text-sm font-sans"
                                   )}
                                 >
                                   {row.returns}
@@ -270,13 +255,13 @@ export default function InvestFaq() {
                       </div>
                       <div
                         className={cn(
-                          "px-3.5 py-2.5 bg-stone-100/60 border-t border-stone-200/60 text-stone-500",
-                          lang === "bn" ? "text-[11.5px] font-bengali leading-normal" : "text-[10px] font-sans italic"
+                          "px-4 py-2.5 bg-stone-100/60 border-t border-stone-200/60 text-stone-500 leading-relaxed",
+                          lang === "bn" ? "text-xs font-bengali" : "text-[11px] sm:text-xs font-sans italic"
                         )}
                       >
                         {lang === "en"
-                          ? "* Based on historical market cycles. Organized from shortest to longest investment horizon."
-                          : "* বিগত বছরগুলোর বাজারভিত্তিক গড়ের ওপর নির্ভরশীল। স্বল্পমেয়াদ থেকে দীর্ঘমেয়াদের ক্রমানুসারে সাজানো।"}
+                          ? "* Historical market cycles, sorted shortest to longest horizon."
+                          : "* অতীতের বাজার চক্র অনুযায়ী; স্বল্পমেয়াদ থেকে দীর্ঘমেয়াদের ক্রমে সাজানো।"}
                       </div>
                     </div>
                   )}
@@ -289,8 +274,8 @@ export default function InvestFaq() {
         {/* Quiet Regulatory Disclaimer */}
         <p
           className={cn(
-            "text-stone-400 text-center mt-3 leading-relaxed",
-            lang === "bn" ? "text-xs font-bengali" : "text-[11px] font-sans"
+            "text-stone-500 text-center mt-3.5 leading-relaxed",
+            lang === "bn" ? "text-xs font-bengali" : "text-xs font-sans"
           )}
         >
           {lang === "en"
