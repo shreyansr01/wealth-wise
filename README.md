@@ -8,7 +8,7 @@
 
 ## Features
 
-- **Calculators**: SIP, Lump Sum, SWP, Retirement, Child Education (`SIP` & `SIP + SWP`), and Marriage planners.
+- **Calculators**: SIP, Lump Sum, SWP, Retirement, and Child Education (`SIP` & `SIP + SWP`) planners.
 - **Service Guides**: Mutual funds, health/life/motor insurance, and government document & tax services.
 - **Bilingual FAQ**: Investment safety, returns, and tax rules in English and Bengali.
 - **WhatsApp Integration**: Pre-filled consultation messages and calculator projections sent directly to the advisor.

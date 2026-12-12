@@ -84,15 +84,15 @@ export default function RetirementPlanner() {
       <div className="space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-3.5 bg-stone-50 rounded-2xl border border-stone-200/70 text-center">
           <div className="flex flex-col items-center justify-center p-1.5 sm:p-2">
-            <span className="text-stone-500 font-medium text-[11px] uppercase tracking-wider mb-1">Years to Retire</span>
+            <span className="text-stone-500 font-medium text-xs mb-1">Years to Retire</span>
             <span className="text-base sm:text-lg font-bold text-stone-900 tabular-nums">{yearsUntilRetirement} Years</span>
           </div>
           <div className="flex flex-col items-center justify-center p-1.5 sm:p-2 border-t sm:border-t-0 sm:border-l border-stone-200/60">
-            <span className="text-stone-500 font-medium text-[11px] uppercase tracking-wider mb-1">Target Corpus Needed</span>
+            <span className="text-stone-500 font-medium text-xs mb-1">Target Corpus Needed</span>
             <span className="text-base sm:text-lg font-bold text-stone-900 tabular-nums">{formatLargeNumber(retirementCorpus)}</span>
           </div>
           <div className="flex flex-col items-center justify-center p-1.5 sm:p-2 border-t sm:border-t-0 sm:border-l border-stone-200/60">
-            <span className="text-stone-500 font-medium text-[11px] uppercase tracking-wider mb-1">Required Monthly SIP</span>
+            <span className="text-stone-500 font-medium text-xs mb-1">Required Monthly SIP</span>
             <span className="text-base sm:text-lg font-bold text-emerald-800 tabular-nums">{formatLargeNumber(monthlySavingsRequired)}</span>
           </div>
         </div>

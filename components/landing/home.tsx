@@ -54,7 +54,7 @@ export default function HomeContent() {
     },
     {
       title: "Financial Calculators",
-      description: "Planners for SIPs, college, marriage, and retirement.",
+      description: "Planners for SIPs, college costs, and retirement.",
       icon: Calculator,
       href: "/calculators",
     },

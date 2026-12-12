@@ -7,17 +7,15 @@ import { SimplePageHeader } from "@/components/ui/simple-page-header";
 import { useMobileFilterScroll } from "@/hooks/use-mobile-filter-scroll";
 import InvestmentCalculator from "@/components/calculators/investment-return-calculator";
 import { ChildEducationCalculatorWithToggle } from "@/components/calculators/child-education-planner";
-import ChildMarriageCalculator from "@/components/calculators/child-marriage-planner";
 import RetirementPlanner from "@/components/calculators/retirement-planner";
 import { cn } from "@/lib/utils";
 
-type CalculatorCategory = "investment" | "education" | "retirement" | "marriage";
+type CalculatorCategory = "investment" | "education" | "retirement";
 
 const CALCULATOR_CATEGORIES: { id: CalculatorCategory; label: string }[] = [
   { id: "investment", label: "SIP / Lump Sum" },
   { id: "education", label: "Child Education" },
   { id: "retirement", label: "Retirement" },
-  { id: "marriage", label: "Child Marriage" },
 ];
 
 export default function CalculatorsContent() {
@@ -43,8 +41,6 @@ export default function CalculatorsContent() {
         handleCategorySelect("education", 1);
       } else if (id.includes("income") || id.includes("retirement")) {
         handleCategorySelect("retirement", 2);
-      } else if (id.includes("marriage") || id.includes("wedding")) {
-        handleCategorySelect("marriage", 3);
       }
     };
 
@@ -59,7 +55,7 @@ export default function CalculatorsContent() {
       <div className="flex flex-col items-center mb-6 sm:mb-8">
         <SimplePageHeader
           title="Financial Calculators"
-          description="Plan SIPs, college costs, marriage, and retirement."
+          description="Plan SIPs, college costs, and retirement."
         />
 
         <div
@@ -102,12 +98,6 @@ export default function CalculatorsContent() {
         {activeCategory === "retirement" && (
           <div id="income-planning-calculator" className="scroll-mt-24">
             <RetirementPlanner />
-          </div>
-        )}
-
-        {activeCategory === "marriage" && (
-          <div id="child-marriage-calculator" className="scroll-mt-24">
-            <ChildMarriageCalculator />
           </div>
         )}
       </div>

@@ -382,7 +382,7 @@ export function InvestmentCalculatorCard({
                       })()}
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-6">
-                      <span className="text-[10px] font-medium uppercase tracking-wider text-stone-500">
+                      <span className="text-[11px] font-medium text-stone-500">
                         {investmentType === "swp" ? "Balance" : "Growth"}
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-stone-900 tabular-nums leading-tight mt-0.5 max-w-[84px] truncate">

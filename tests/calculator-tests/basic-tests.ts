@@ -4,7 +4,6 @@ import {
   calculateEducationPlan,
   calculateEducationSipSwp,
   calculateLumpsum,
-  calculateMarriagePlan,
   calculateRetirementPlan,
   calculateSIP,
   calculateSWP,
@@ -49,14 +48,6 @@ export function runBasicTests(): void {
     yearsUntilRetirement: 30,
     yearsInRetirement: 25,
     futureMonthlyExpenses: 287175,
-  });
-
-  const marriageResult = calculateMarriagePlan(5, 25, 2000000, 7, 300000, 10);
-  assert.deepEqual(marriageResult, {
-    futureCostOfMarriage: 7739369,
-    sipInvestment: 7902,
-    lumpSumInvestment: 850408,
-    yearsUntilMarriage: 20,
   });
 
   const zeroRateSip = calculateSIP(10000, 0, 10);

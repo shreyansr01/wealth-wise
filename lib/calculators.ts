@@ -263,63 +263,6 @@ export function calculateRetirementPlan(
   };
 }
 
-export interface MarriagePlanResult {
-  futureCostOfMarriage: number;
-  sipInvestment: number;
-  lumpSumInvestment: number;
-  yearsUntilMarriage: number;
-}
-
-export function calculateMarriagePlan(
-  childCurrentAge: number,
-  marriageAge: number,
-  estimatedExpenditure: number,
-  inflationRate: number,
-  amountSaved: number,
-  expectedReturnRate: number
-): MarriagePlanResult {
-  const yearsUntilMarriage = marriageAge - childCurrentAge;
-
-  // Calculate future cost of marriage with inflation
-  const futureCostOfMarriage = estimatedExpenditure * Math.pow(1 + inflationRate / 100, yearsUntilMarriage);
-
-  // Calculate future value of amount already saved
-  const futureValueOfSavings = amountSaved * Math.pow(1 + expectedReturnRate / 100, yearsUntilMarriage);
-
-  // Calculate shortfall
-  const shortfall = futureCostOfMarriage - futureValueOfSavings;
-
-  if (shortfall <= 0) {
-    return {
-      futureCostOfMarriage: Math.round(futureCostOfMarriage),
-      sipInvestment: 0,
-      lumpSumInvestment: 0,
-      yearsUntilMarriage
-    };
-  }
-
-  // Calculate SIP (Annuity Due for consistency across the site)
-  const monthlyRate = Math.pow(1 + expectedReturnRate / 100, 1 / 12) - 1;
-  const numberOfMonths = yearsUntilMarriage * 12;
-
-  let sipInvestment: number;
-  if (expectedReturnRate === 0) {
-    sipInvestment = shortfall / numberOfMonths;
-  } else {
-    sipInvestment = shortfall * monthlyRate / ((Math.pow(1 + monthlyRate, numberOfMonths) - 1) * (1 + monthlyRate));
-  }
-
-  // Calculate Lumpsum
-  const lumpSumInvestment = shortfall / Math.pow(1 + expectedReturnRate / 100, yearsUntilMarriage);
-
-  return {
-    futureCostOfMarriage: Math.round(futureCostOfMarriage),
-    sipInvestment: Math.round(sipInvestment),
-    lumpSumInvestment: Math.round(lumpSumInvestment),
-    yearsUntilMarriage
-  };
-}
-
 /**
  * Calculate Child Education SIP + SWP Plan
  * Accumulates monthly SIP over `paymentDurationYears` (e.g., 10 or 15 yrs),
